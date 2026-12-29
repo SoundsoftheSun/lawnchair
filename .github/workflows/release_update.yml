@@ -23,7 +23,6 @@ on:
 jobs:
   build-release-apk:
     runs-on: ubuntu-latest
-    if: endsWith(github.ref, '-alpha') || endsWith(github.ref, '-beta') || endsWith(github.ref, '-rc') || endsWith(github.ref, '-stable')
     permissions:
       id-token: write
       attestations: write
@@ -80,7 +79,7 @@ jobs:
         with:
           tag_name: ${{ github.event.inputs.tagName }}
           prerelease: ${{ github.event.inputs.prerelease }}
-          draft: true
+          draft: false
           body_path: ${{ github.workspace }}/GITHUB_CHANGELOG.md
           files: artifacts/release-apk/${{ github.event.inputs.artifactName }}
           name: ${{ github.event.inputs.releaseName }}
